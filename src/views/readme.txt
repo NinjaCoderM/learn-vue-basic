@@ -1,1 +1,2 @@
 statt strg alt l(intellij) -> strg k, strg f (auch shift alt f) Formatierung z.B. Zeile Formatierung erzwingen durch Cursor zwischen > und <, Enter und dann strg k, strg f  <div><button class="btn"></button></div>
+shift alt down  nach unten verdoppeln
