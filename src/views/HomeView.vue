@@ -27,13 +27,14 @@
     </div>
     <div class="edit">
       <h4>Edit Title: </h4>
-      <input type="text" v-model="title">
+      <input type="text" v-model="title" v-autofocus>
     </div>
   </div>
 </template>
 
 <script setup>
   import { ref } from 'vue'
+  import { vAutofocus } from '@/directives/vAutofocus'
   const title = ref('Title script setup example')
   const counter = ref(0)
   const increaseCounter = () => counter.value++
