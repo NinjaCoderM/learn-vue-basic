@@ -13,7 +13,7 @@
 <template>
   <teleport to=".modal-container">
     <div class="modal" v-if="showModal">
-      <h1>This is a modal</h1>
+      <h1><slot name="title"></slot></h1>
       <slot></slot>
       <button @click="close">Hide modal</button>
     </div>
