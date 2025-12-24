@@ -12,7 +12,7 @@
 </style>
 <template>
   <teleport to=".modal-container">
-    <div class="modal" v-if="showModal">
+    <div class="modal" v-if="props.showModal">
       <h1><slot name="title"></slot></h1>
       <slot></slot>
       <button @click="close">Hide modal</button>
@@ -25,7 +25,7 @@ import { useSlots } from 'vue'
 console.log(".........")
 const slots = useSlots();
 console.log(slots.title())
-defineProps({
+const props = defineProps({
   showModal: {
     type: Boolean,
     default: false
