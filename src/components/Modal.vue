@@ -26,7 +26,10 @@ console.log(".........")
 const slots = useSlots();
 console.log(slots.title())
 defineProps({
-  showModal: Boolean
+  showModal: {
+    type: Boolean,
+    default: false
+  }
 })
 
 const emit = defineEmits(['update:showModal'])
