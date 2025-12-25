@@ -21,7 +21,10 @@
 </style>
 <template>
   <teleport to=".modal-container">
-    <div class="user-data">{{ userData.name }} @{{ userData.name_short }}</div>
+    <div class="user-data">{{ userData.name }} @{{ userData.name_short }} | Networkstatus: 
+        <span :style="{color: online?'green':'red'}">
+            {{ online ? 'Online' : 'Offline' }}
+        </span></div>
     <div class="modal" v-if="props.showModal">
       <h1><slot name="title"></slot></h1>
       <slot></slot>
@@ -33,6 +36,9 @@
 <script setup>
 import { useSlots } from 'vue'  
 import { inject } from 'vue';  
+import { useOnline } from '@vueuse/core'
+
+const online = useOnline()
 console.log(".........")
 const slots = useSlots();
 console.log(slots.title())
