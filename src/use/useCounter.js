@@ -1,7 +1,7 @@
 import { ref, nextTick } from 'vue'
 
+const counter = ref(0)
 export function useCounter() {
-    const counter = ref(0)
   const increaseCounter = () => {
     counter.value++
     nextTick(()=> {console.log("Do something, when the dom has updated")})
