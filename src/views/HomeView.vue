@@ -33,23 +33,16 @@
 </template>
 
 <script setup>
-  import { onMounted, ref, nextTick } from 'vue'
+  import { onMounted, ref } from 'vue'
   import { vAutofocus } from '@/directives/vAutofocus'
+  import { useCounter } from '@/use/useCounter'
+  const { counter, increaseCounter, decreaseCounter }  = useCounter();
   const title = ref('Title script setup example')
-  const counter = ref(0)
   const homeTitleRef = ref(null)
   onMounted(() => {
     console.log(homeTitleRef.value)
   })
-  const increaseCounter = () => {
-    counter.value++
-    nextTick(()=> {console.log("Do something, when the dom has updated")})
-  }
-  const decreaseCounter = async () => {
-    counter.value--
-    await nextTick
-    console.log("Do something, when the dom has updated")
-  }
+  
 </script>
 
 <!-- <script>
